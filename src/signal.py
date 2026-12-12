@@ -3,12 +3,14 @@ import subprocess
 
 
 class Signal:
+	cmd = "/usr/local/bin/signal-cli"
+	
 	def __init__(self, account):
 		self.account = account
 		self.rcpt = None
 
 	def _cmd(self) -> List[str]:
-		return ["signal-cli", "-a", self.account]
+		return [Signal.cmd, "-a", self.account]
 
 	def default_rcpt(self, rcpt: str) -> None:
 		self.rcpt = rcpt
@@ -34,7 +36,7 @@ if __name__ == "__main__":
 	from settings import SETTINGS
 	s = SETTINGS()
 	account = s.get("Signal", "Account")
-	rcpt = s.get("Signal", "Target")
+	rcpt = s.get("Signal", "KdmTarget")
 	sig = Signal(account)
 	sig.default_rcpt(rcpt)
 	sig.send("Hallo Welt")

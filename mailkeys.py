@@ -220,7 +220,13 @@ if __name__ == '__main__':
       s = Signal(settings.get('Signal', 'Account'))
       phone = settings.get('Signal', 'KdmTarget', fallback=None)
       if phone is not None:
-         s.send(message, phone)
+         if args.dry_run:
+            logging.info("Send signal to " + phone)
+         else:
+            s.send(message, phone)
       group = settings.get('Signal', 'KdmTargetGroup', fallback=None)
       if group is not None:
-         s.sendGroup(message, group)
+         if args.dry_run:
+            logging.info("Send signal to " + group)
+         else:
+            s.sendGroup(message, group)
