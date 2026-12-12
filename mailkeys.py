@@ -77,7 +77,23 @@ class MailParser:
          messages = ["Wir haben neue Schlüssel bekommen:",
                      "Ey buddy, ich habe das in den Mails gefunden:",
                      "Dude, neue Schlüssel sind da:",
-                     "Diese Filme können wir jetzt auch schauen:"]
+                     "Diese Filme können wir jetzt auch schauen:",
+                     "Frische KDMs, direkt aus dem Postfach:",
+                     "Der Schlüsseldienst war da:",
+                     "Popcorn vorbereiten, diese Filme sind freigeschaltet:",
+                     "Gute Nachrichten aus dem Posteingang:",
+                     "Neue Schlüssel, neues Glück:",
+                     "Hab mal wieder Post bekommen, schau mal:",
+                     "Tür auf für diese Filme:",
+                     "Läuft! Folgende Schlüssel sind angekommen:",
+                     "Moin, der Projektor darf sich freuen:",
+                     "Alter, guck mal was reingekommen ist:",
+                     "Wieder was zum Abspielen da:",
+                     "Die Verleiher waren fleißig:",
+                     "Freigabe erteilt für:",
+                     "Kleines Update vom Schlüsselbrett:",
+                     "Ab sofort spielbar:",
+                     "Ich hab Schlüssel gefunden, die gehören bestimmt euch:"]
          msg = random.choice(messages) + "\n"
          for kdm in self.messages:
             have_valid_key = self.titles.get(kdm.title, False)

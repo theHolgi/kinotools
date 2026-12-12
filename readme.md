@@ -3,7 +3,7 @@
 Im täglichen Leben eines Kinobetreibers gibt es ein paar Aufgaben, die man wegautomatisieren möchte.
 
 Systemvoraussetzungen:
-- Python 3.4 (das NAS hat leider keine neuere Version)
+- Python 3
 
 ## Neue Keys holen
 
@@ -22,17 +22,18 @@ Das möchte der Postverantwortliche gerne wissen.
 
 # Transitions bauen
 
-Transitions kommen als 1998x1080 TIF in ein Inbox-Verzeichnis (SFTP / Dropbox Sync), werden prozessiert und die fertigen TIFs ins Erledigt-Verzeichnis verschoben.
+Transitions vorbereitet als 1998x1080 TIF werden in DCPs umgewandelt mit:
 
+```sh
+make_transition.py <Verzeichnis> -o <Verzeichnis>
 ```
-0 5    * * *   ~/tools/make_transition.py ~/Dropbox/DCP/Transition ~/Dropbox/DCP/Transition_erledigt
-```
+Ist das Output-Verzeichnis angegeben, landen transitions dort; ansonsten verbleiben sie in `/tmp/out`.
 
 ## Abgelaufene Keys löschen
 
 KDMs, die nicht mehr gültig sind, können gelöscht werden.
 ```
-0 6    * * 1   cd /srv/dev-disk-by-label-Trailers/neue/Keys && ~/tools/cleankdm.py
+0 6    * * 1   cd /srv/trailers/neue/Keys && ~/tools/cleankdm.py
 ```
 
 ## Alte Trailer archivieren

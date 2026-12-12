@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 
 fsklib  = "fsk.json"
-base    = "/home/lamm/tmp"
+base    = "/tmp"
 dockerbase = "/data"
 
 remote = "insel_dcp@kinonas.filminsel-biblis.de:/srv/trailers/neue"
